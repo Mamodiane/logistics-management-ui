@@ -1,0 +1,17 @@
+<h2>Admin Dashboard</h2>
+
+<p style="color: red;" *ngIf="errorMessage">
+  {{ errorMessage }}
+</p>
+
+<div *ngIf="stats">
+  <p>Total Shipments: {{ stats.totalShipments }}</p>
+  <p>Pending: {{ stats.pending }}</p>
+  <p>Assigned: {{ stats.assigned }}</p>
+  <p>Collected: {{ stats.collected }}</p>
+  <p>In Transit: {{ stats.inTransit }}</p>
+  <p>Delivered: {{ stats.delivered }}</p>
+  <p>Failed Delivery: {{ stats.failedDelivery }}</p>
+  <p>Returned: {{ stats.returned }}</p>
+  <p>Available Drivers: {{ stats.availableDrivers }}</p>
+</div>

@@ -1,0 +1,35 @@
+<h2>Driver Dashboard</h2>
+
+<p style="color: red;" *ngIf="errorMessage">
+  {{ errorMessage }}
+</p>
+
+<table border="1" cellpadding="8" *ngIf="shipments.length > 0">
+  <thead>
+    <tr>
+      <th>Tracking Number</th>
+      <th>Sender</th>
+      <th>Receiver</th>
+      <th>Pickup</th>
+      <th>Delivery</th>
+      <th>Weight</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let shipment of shipments">
+      <td>{{ shipment.trackingNumber }}</td>
+      <td>{{ shipment.senderName }}</td>
+      <td>{{ shipment.receiverName }}</td>
+      <td>{{ shipment.pickupAddress }}</td>
+      <td>{{ shipment.deliveryAddress }}</td>
+      <td>{{ shipment.weight }}</td>
+      <td>{{ getStatusName(shipment.status) }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="shipments.length === 0 && !errorMessage">
+  No shipments assigned to you.
+</p>
