@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { DriverService, Shipment } from '../../services/driver.service';
 
 @Component({
   selector: 'app-driver-dashboard',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './driver-dashboard.component.html',
   styleUrl: './driver-dashboard.component.css'
 })
@@ -13,17 +14,75 @@ export class DriverDashboardComponent implements OnInit {
   shipments: Shipment[] = [];
   errorMessage = '';
 
+  proofForms: {
+    [shipmentId: number]: {
+      receiverName: string;
+      signatureName: string;
+      notes: string;
+    }
+  } = {};
+
   constructor(private driverService: DriverService) {}
 
   ngOnInit(): void {
+    this.loadShipments();
+  }
+
+  loadShipments(): void {
     this.driverService.getMyShipments().subscribe({
       next: (response) => {
         this.shipments = response;
+
+        this.shipments.forEach((shipment) => {
+          if (!this.proofForms[shipment.id]) {
+            this.proofForms[shipment.id] = {
+              receiverName: shipment.receiverName,
+              signatureName: '',
+              notes: ''
+            };
+          }
+        });
       },
       error: (error) => {
-  console.log('Driver shipments error:', error);
-  this.errorMessage = `Failed to load assigned shipments. Status: ${error.status}`;
-}
+        this.errorMessage = `Failed to load assigned shipments. Status: ${error.status}`;
+      }
+    });
+  }
+
+  collect(id: number): void {
+    this.driverService.collectShipment(id).subscribe(() => {
+      this.loadShipments();
+    });
+  }
+
+  startTransit(id: number): void {
+    this.driverService.startTransit(id).subscribe(() => {
+      this.loadShipments();
+    });
+  }
+
+  deliver(id: number): void {
+    this.driverService.deliverShipment(id).subscribe(() => {
+      this.loadShipments();
+    });
+  }
+
+  submitProof(id: number): void {
+    const proof = this.proofForms[id];
+
+    if (!proof.receiverName || !proof.signatureName) {
+      this.errorMessage = 'Receiver name and signature name are required.';
+      return;
+    }
+
+    this.driverService.submitDeliveryProof(id, proof).subscribe({
+      next: () => {
+        this.errorMessage = '';
+        this.loadShipments();
+      },
+      error: (error) => {
+        this.errorMessage = `Failed to submit delivery proof. Status: ${error.status}`;
+      }
     });
   }
 

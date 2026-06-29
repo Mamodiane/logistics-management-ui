@@ -14,6 +14,12 @@ export interface Shipment {
   status: number;
 }
 
+export interface DeliveryProofRequest {
+  receiverName: string;
+  signatureName: string;
+  notes: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -26,12 +32,47 @@ export class DriverService {
   ) {}
 
   getMyShipments(): Observable<Shipment[]> {
+    return this.http.get<Shipment[]>(`${this.apiUrl}/my-shipments`, {
+      headers: this.getHeaders()
+    });
+  }
+
+  collectShipment(shipmentId: number): Observable<object> {
+    return this.http.put(`${this.apiUrl}/my-shipments/${shipmentId}/collect`, {}, {
+      headers: this.getHeaders()
+    });
+  }
+
+  startTransit(shipmentId: number): Observable<object> {
+    return this.http.put(`${this.apiUrl}/my-shipments/${shipmentId}/in-transit`, {}, {
+      headers: this.getHeaders()
+    });
+  }
+
+  deliverShipment(shipmentId: number): Observable<object> {
+    return this.http.put(`${this.apiUrl}/my-shipments/${shipmentId}/deliver`, {}, {
+      headers: this.getHeaders()
+    });
+  }
+
+  submitDeliveryProof(
+    shipmentId: number,
+    request: DeliveryProofRequest
+  ): Observable<object> {
+    return this.http.post(
+      `${this.apiUrl}/my-shipments/${shipmentId}/delivery-proof`,
+      request,
+      {
+        headers: this.getHeaders()
+      }
+    );
+  }
+
+  private getHeaders(): HttpHeaders {
     const token = this.authService.getToken();
 
-    const headers = new HttpHeaders({
+    return new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
-
-    return this.http.get<Shipment[]>(`${this.apiUrl}/my-shipments`, { headers });
   }
 }

@@ -1,17 +1,37 @@
 <h2>Admin Dashboard</h2>
 
-<p style="color: red;" *ngIf="errorMessage">
+<p class="error" *ngIf="errorMessage">
   {{ errorMessage }}
 </p>
 
-<div *ngIf="stats">
-  <p>Total Shipments: {{ stats.totalShipments }}</p>
-  <p>Pending: {{ stats.pending }}</p>
-  <p>Assigned: {{ stats.assigned }}</p>
-  <p>Collected: {{ stats.collected }}</p>
-  <p>In Transit: {{ stats.inTransit }}</p>
-  <p>Delivered: {{ stats.delivered }}</p>
-  <p>Failed Delivery: {{ stats.failedDelivery }}</p>
-  <p>Returned: {{ stats.returned }}</p>
-  <p>Available Drivers: {{ stats.availableDrivers }}</p>
+<div class="dashboard-grid" *ngIf="stats">
+  <div class="card">
+    <h3>Total Shipments</h3>
+    <p>{{ stats.totalShipments }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Pending</h3>
+    <p>{{ stats.pending }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Collected</h3>
+    <p>{{ stats.collected }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Delivered</h3>
+    <p>{{ stats.delivered }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Returned</h3>
+    <p>{{ stats.returned }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Available Drivers</h3>
+    <p>{{ stats.availableDrivers }}</p>
+  </div>
 </div>

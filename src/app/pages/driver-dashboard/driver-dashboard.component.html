@@ -14,6 +14,7 @@
       <th>Delivery</th>
       <th>Weight</th>
       <th>Status</th>
+      <th>Action</th>
     </tr>
   </thead>
 
@@ -26,6 +27,49 @@
       <td>{{ shipment.deliveryAddress }}</td>
       <td>{{ shipment.weight }}</td>
       <td>{{ getStatusName(shipment.status) }}</td>
+
+      <td>
+        <button *ngIf="shipment.status === 1" (click)="collect(shipment.id)">
+          Collect
+        </button>
+
+        <button *ngIf="shipment.status === 2" (click)="startTransit(shipment.id)">
+          Start Transit
+        </button>
+
+        <button *ngIf="shipment.status === 3" (click)="deliver(shipment.id)">
+          Deliver
+        </button>
+
+        <div *ngIf="shipment.status === 4">
+          <p>Delivered</p>
+
+          <input
+            type="text"
+            placeholder="Receiver Name"
+            [(ngModel)]="proofForms[shipment.id].receiverName"
+          >
+
+          <input
+            type="text"
+            placeholder="Signature Name"
+            [(ngModel)]="proofForms[shipment.id].signatureName"
+          >
+
+          <input
+            type="text"
+            placeholder="Notes"
+            [(ngModel)]="proofForms[shipment.id].notes"
+          >
+
+          <button (click)="submitProof(shipment.id)">
+            Submit Proof
+          </button>
+        </div>
+
+        <span *ngIf="shipment.status === 5">Failed</span>
+        <span *ngIf="shipment.status === 6">Returned</span>
+      </td>
     </tr>
   </tbody>
 </table>
