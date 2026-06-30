@@ -36,6 +36,11 @@
   Shipments
 </a>
 
+<a mat-list-item routerLink="/admin-pending-drivers" *ngIf="role === 'Admin'">
+  <mat-icon>person_add_alt</mat-icon>
+  Pending Drivers
+</a>
+
       <a mat-list-item routerLink="/track" *ngIf="role === 'Client' || !isLoggedIn()">
         <mat-icon>search</mat-icon>
         Track Shipment

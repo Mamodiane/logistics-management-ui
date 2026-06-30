@@ -6,6 +6,7 @@ import { ClientTrackingComponent } from './pages/client-tracking/client-tracking
 import { AdminAddressRequestsComponent } from './pages/admin-address-requests/admin-address-requests.component';
 import { RegisterComponent } from './pages/register/register.component';
 import { AdminShipmentsComponent } from './pages/admin-shipments/admin-shipments.component';
+import { AdminPendingDriversComponent } from './pages/admin-pending-drivers/admin-pending-drivers.component';
 
 
 export const routes: Routes = [
@@ -17,4 +18,5 @@ export const routes: Routes = [
   { path: 'admin-address-requests', component: AdminAddressRequestsComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'admin-shipments', component: AdminShipmentsComponent },
+  { path: 'admin-pending-drivers', component: AdminPendingDriversComponent },
 ];

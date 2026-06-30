@@ -1,0 +1,64 @@
+<h2>Pending Driver Approvals</h2>
+
+<p style="color: red;" *ngIf="errorMessage">
+  {{ errorMessage }}
+</p>
+
+<p style="color: green;" *ngIf="successMessage">
+  {{ successMessage }}
+</p>
+
+<table border="1" cellpadding="8" *ngIf="pendingDrivers.length > 0">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Registered At</th>
+      <th>Phone Number</th>
+      <th>License Number</th>
+      <th>Available</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let driver of pendingDrivers">
+      <td>{{ driver.firstName }} {{ driver.lastName }}</td>
+      <td>{{ driver.email }}</td>
+      <td>{{ driver.createdDate }}</td>
+
+      <td>
+        <input
+          type="text"
+          placeholder="Phone Number"
+          [(ngModel)]="approveForms[driver.id].phoneNumber"
+        >
+      </td>
+
+      <td>
+        <input
+          type="text"
+          placeholder="License Number"
+          [(ngModel)]="approveForms[driver.id].licenseNumber"
+        >
+      </td>
+
+      <td>
+        <input
+          type="checkbox"
+          [(ngModel)]="approveForms[driver.id].isAvailable"
+        >
+      </td>
+
+      <td>
+        <button (click)="approveDriver(driver.id)">
+          Approve
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="pendingDrivers.length === 0 && !errorMessage">
+  No pending drivers.
+</p>

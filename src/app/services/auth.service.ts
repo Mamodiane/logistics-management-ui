@@ -21,6 +21,22 @@ interface RegisterRequest {
   role: number;
 }
 
+export interface PendingDriver {
+  id: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  role: number;
+  status: number;
+  createdDate: string;
+}
+
+export interface ApproveDriverRequest {
+  phoneNumber: string;
+  licenseNumber: string;
+  isAvailable: boolean;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -56,4 +72,27 @@ export class AuthService {
   localStorage.removeItem('role');
   localStorage.removeItem('email');
 }
+
+// Get headers with JWT
+getPendingDrivers(): Observable<PendingDriver[]> {
+  const token = this.getToken();
+
+  return this.http.get<PendingDriver[]>(`${this.apiUrl}/pending-drivers`, {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  });
+}
+
+approveDriver(userId: number, request: ApproveDriverRequest): Observable<string> {
+  const token = this.getToken();
+
+  return this.http.post(`${this.apiUrl}/approve-driver/${userId}`, request, {
+    headers: {
+      Authorization: `Bearer ${token}`
+    },
+    responseType: 'text'
+  });
+}
+
 }
