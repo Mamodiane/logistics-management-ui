@@ -1,0 +1,77 @@
+<h2>Shipment Management</h2>
+
+<p style="color: red;" *ngIf="errorMessage">
+  {{ errorMessage }}
+</p>
+
+<p style="color: green;" *ngIf="successMessage">
+  {{ successMessage }}
+</p>
+
+<h3>Create Shipment</h3>
+
+<div>
+  <input type="text" placeholder="Sender Name" [(ngModel)]="newShipment.senderName">
+  <input type="text" placeholder="Sender Phone" [(ngModel)]="newShipment.senderPhone">
+  <input type="text" placeholder="Receiver Name" [(ngModel)]="newShipment.receiverName">
+  <input type="text" placeholder="Receiver Phone" [(ngModel)]="newShipment.receiverPhone">
+  <input type="text" placeholder="Pickup Address" [(ngModel)]="newShipment.pickupAddress">
+  <input type="text" placeholder="Delivery Address" [(ngModel)]="newShipment.deliveryAddress">
+  <input type="number" placeholder="Weight" [(ngModel)]="newShipment.weight">
+
+  <select [(ngModel)]="newShipment.priority">
+    <option [value]="0">Low</option>
+    <option [value]="1">Normal</option>
+    <option [value]="2">High</option>
+    <option [value]="3">Urgent</option>
+  </select>
+
+  <button (click)="createShipment()">Create Shipment</button>
+</div>
+
+<hr>
+
+<h3>All Shipments</h3>
+
+<table border="1" cellpadding="8" *ngIf="shipments.length > 0">
+  <thead>
+    <tr>
+      <th>Tracking</th>
+      <th>Sender</th>
+      <th>Receiver</th>
+      <th>Pickup</th>
+      <th>Delivery</th>
+      <th>Status</th>
+      <th>Driver</th>
+      <th>Assign Driver</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let shipment of shipments">
+      <td>{{ shipment.trackingNumber }}</td>
+      <td>{{ shipment.senderName }}</td>
+      <td>{{ shipment.receiverName }}</td>
+      <td>{{ shipment.pickupAddress }}</td>
+      <td>{{ shipment.deliveryAddress }}</td>
+      <td>{{ getStatusName(shipment.status) }}</td>
+      <td>{{ shipment.driverId || 'Not Assigned' }}</td>
+      <td>
+        <select [(ngModel)]="selectedDrivers[shipment.id]">
+          <option [ngValue]="undefined">Select Driver</option>
+          <option *ngFor="let driver of drivers" [ngValue]="driver.id">
+            {{ driver.fullName }}
+          </option>
+        </select>
+
+        <button (click)="assignDriver(shipment.id)">
+          Assign
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="shipments.length === 0">
+  No shipments found.
+</p>

@@ -1,14 +1,17 @@
-nav {
-  padding: 16px;
-  background-color: #1f2937;
+.layout-container {
+  height: calc(100vh - 64px);
 }
 
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-right: 16px;
+mat-sidenav {
+  width: 240px;
+  padding-top: 16px;
 }
 
-nav a:hover {
-  text-decoration: underline;
+.page-content {
+  padding: 24px;
+}
+
+mat-icon {
+  margin-right: 8px;
+  vertical-align: middle;
 }

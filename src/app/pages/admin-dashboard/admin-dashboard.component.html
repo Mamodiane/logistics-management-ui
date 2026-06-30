@@ -5,33 +5,28 @@
 </p>
 
 <div class="dashboard-grid" *ngIf="stats">
-  <div class="card">
-    <h3>Total Shipments</h3>
-    <p>{{ stats.totalShipments }}</p>
-  </div>
+  <mat-card>
+    <mat-card-title>Total Shipments</mat-card-title>
+    <mat-card-content>{{ stats.totalShipments }}</mat-card-content>
+  </mat-card>
 
-  <div class="card">
-    <h3>Pending</h3>
-    <p>{{ stats.pending }}</p>
-  </div>
+  <mat-card>
+    <mat-card-title>Collected</mat-card-title>
+    <mat-card-content>{{ stats.collected }}</mat-card-content>
+  </mat-card>
 
-  <div class="card">
-    <h3>Collected</h3>
-    <p>{{ stats.collected }}</p>
-  </div>
+  <mat-card>
+    <mat-card-title>Delivered</mat-card-title>
+    <mat-card-content>{{ stats.delivered }}</mat-card-content>
+  </mat-card>
 
-  <div class="card">
-    <h3>Delivered</h3>
-    <p>{{ stats.delivered }}</p>
-  </div>
+  <mat-card>
+    <mat-card-title>Returned</mat-card-title>
+    <mat-card-content>{{ stats.returned }}</mat-card-content>
+  </mat-card>
 
-  <div class="card">
-    <h3>Returned</h3>
-    <p>{{ stats.returned }}</p>
-  </div>
-
-  <div class="card">
-    <h3>Available Drivers</h3>
-    <p>{{ stats.availableDrivers }}</p>
-  </div>
+  <mat-card>
+    <mat-card-title>Available Drivers</mat-card-title>
+    <mat-card-content>{{ stats.availableDrivers }}</mat-card-content>
+  </mat-card>
 </div>

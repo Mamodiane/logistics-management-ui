@@ -1,32 +1,68 @@
 <h2>Track Shipment</h2>
 
-<div>
-  <label>Tracking Number</label>
-  <input type="text" [(ngModel)]="trackingNumber">
-</div>
+<mat-card>
+  <mat-card-content>
+    <mat-form-field appearance="outline">
+      <mat-label>Tracking Number</mat-label>
+      <input matInput [(ngModel)]="trackingNumber">
+    </mat-form-field>
 
-<button (click)="track()">Track</button>
+    <button mat-raised-button color="primary" (click)="track()">
+      Track
+    </button>
+  </mat-card-content>
+</mat-card>
 
-<p style="color: red;" *ngIf="errorMessage">
+<p class="error" *ngIf="errorMessage">
   {{ errorMessage }}
 </p>
 
-<div *ngIf="result">
-  <h3>Shipment Details</h3>
+<p class="success" *ngIf="successMessage">
+  {{ successMessage }}
+</p>
 
-  <p><strong>Tracking Number:</strong> {{ result.trackingNumber }}</p>
-  <p><strong>Receiver:</strong> {{ result.receiverName }}</p>
-  <p><strong>Pickup:</strong> {{ result.pickupAddress }}</p>
-  <p><strong>Delivery:</strong> {{ result.deliveryAddress }}</p>
-  <p><strong>Status:</strong> {{ result.status }}</p>
+<mat-card *ngIf="result" class="details-card">
+  <mat-card-title>Shipment Details</mat-card-title>
 
-  <h3>Tracking History</h3>
+  <mat-card-content>
+    <p><strong>Tracking Number:</strong> {{ result.trackingNumber }}</p>
+    <p><strong>Receiver:</strong> {{ result.receiverName }}</p>
+    <p><strong>Pickup:</strong> {{ result.pickupAddress }}</p>
+    <p><strong>Delivery:</strong> {{ result.deliveryAddress }}</p>
+    <p><strong>Status:</strong> {{ result.status }}</p>
+  </mat-card-content>
+</mat-card>
 
-  <ul>
-    <li *ngFor="let item of result.history">
-      <strong>{{ item.status }}</strong> -
-      {{ item.notes }} -
-      {{ item.changedAt }}
-    </li>
-  </ul>
-</div>
+<mat-card *ngIf="result" class="details-card">
+  <mat-card-title>Request Address Change</mat-card-title>
+
+  <mat-card-content>
+    <mat-form-field appearance="outline">
+      <mat-label>New Delivery Address</mat-label>
+      <input matInput [(ngModel)]="requestedDeliveryAddress">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Reason</mat-label>
+      <input matInput [(ngModel)]="reason">
+    </mat-form-field>
+
+    <button mat-raised-button color="accent" (click)="requestAddressChange()">
+      Submit Address Change Request
+    </button>
+  </mat-card-content>
+</mat-card>
+
+<mat-card *ngIf="result" class="details-card">
+  <mat-card-title>Tracking History</mat-card-title>
+
+  <mat-card-content>
+    <ul>
+      <li *ngFor="let item of result.history">
+        <strong>{{ item.status }}</strong> -
+        {{ item.notes }} -
+        {{ item.changedAt }}
+      </li>
+    </ul>
+  </mat-card-content>
+</mat-card>

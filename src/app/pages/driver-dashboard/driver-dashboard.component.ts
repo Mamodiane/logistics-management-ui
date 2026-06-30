@@ -2,11 +2,13 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DriverService, Shipment } from '../../services/driver.service';
+import { MatTableModule } from '@angular/material/table';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-driver-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, MatTableModule, MatButtonModule],
   templateUrl: './driver-dashboard.component.html',
   styleUrl: './driver-dashboard.component.css'
 })
@@ -99,4 +101,14 @@ export class DriverDashboardComponent implements OnInit {
       default: return 'Unknown';
     }
   }
+  displayedColumns: string[] = [
+  'trackingNumber',
+  'senderName',
+  'receiverName',
+  'pickupAddress',
+  'deliveryAddress',
+  'weight',
+  'status',
+  'action'
+];
 }

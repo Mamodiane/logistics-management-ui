@@ -13,28 +13,47 @@ interface LoginResponse {
   role: string;
 }
 
+interface RegisterRequest {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  role: number;
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
   private apiUrl = 'http://localhost:5292/api/Auth';
 
-  //
   constructor(private http: HttpClient) {}
 
+  // Login
   login(request: LoginRequest): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(`${this.apiUrl}/login`, request);
   }
 
+  // Register
+ register(request: RegisterRequest): Observable<string> {
+  return this.http.post(`${this.apiUrl}/register`, request, {
+    responseType: 'text'
+  });
+}
+  // Save JWT
   saveToken(token: string): void {
     localStorage.setItem('token', token);
   }
 
+  // Get JWT
   getToken(): string | null {
     return localStorage.getItem('token');
   }
 
+  // Logout
   logout(): void {
-    localStorage.removeItem('token');
-  }
+  localStorage.removeItem('token');
+  localStorage.removeItem('role');
+  localStorage.removeItem('email');
+}
 }

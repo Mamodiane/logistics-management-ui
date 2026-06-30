@@ -9,6 +9,7 @@ export interface TrackingHistory {
 }
 
 export interface TrackingResult {
+  id: number;
   trackingNumber: string;
   receiverName: string;
   pickupAddress: string;
@@ -17,17 +18,28 @@ export interface TrackingResult {
   history: TrackingHistory[];
 }
 
+export interface AddressChangeRequest {
+  shipmentId: number;
+  requestedDeliveryAddress: string;
+  reason: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class TrackingService {
-  private apiUrl = 'http://localhost:5292/api/Tracking';
+  private trackingUrl = 'http://localhost:5292/api/Tracking';
+  private addressChangeUrl = 'http://localhost:5292/api/AddressChangeRequests';
 
   constructor(private http: HttpClient) {}
 
   trackShipment(trackingNumber: string): Observable<TrackingResult> {
     return this.http.get<TrackingResult>(
-      `${this.apiUrl}/${trackingNumber.trim()}`
+      `${this.trackingUrl}/${trackingNumber.trim()}`
     );
+  }
+
+  requestAddressChange(request: AddressChangeRequest): Observable<object> {
+    return this.http.post(this.addressChangeUrl, request);
   }
 }

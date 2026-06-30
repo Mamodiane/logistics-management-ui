@@ -1,10 +1,57 @@
-<nav>
-  <a routerLink="/login">Login</a> |
-  <a routerLink="/admin-dashboard">Admin Dashboard</a> |
-  <a routerLink="/driver-dashboard">Driver Dashboard</a> |
-  <a routerLink="/track">Track Shipment</a>
-</nav>
+<mat-toolbar color="primary">
+  <span>Logistics Management System</span>
+</mat-toolbar>
 
-<hr>
+<mat-sidenav-container class="layout-container">
+  <mat-sidenav mode="side" opened>
+    <mat-nav-list>
 
-<router-outlet></router-outlet>
+      <a mat-list-item routerLink="/login" *ngIf="!isLoggedIn()">
+        <mat-icon>login</mat-icon>
+        Login
+      </a>
+
+      <a mat-list-item routerLink="/register" *ngIf="!isLoggedIn()">
+        <mat-icon>person_add</mat-icon>
+        Register
+      </a>
+
+      <a mat-list-item routerLink="/admin-dashboard" *ngIf="role === 'Admin'">
+        <mat-icon>dashboard</mat-icon>
+        Admin Dashboard
+      </a>
+
+      <a mat-list-item routerLink="/admin-address-requests" *ngIf="role === 'Admin'">
+        <mat-icon>edit_location</mat-icon>
+        Address Requests
+      </a>
+
+      <a mat-list-item routerLink="/driver-dashboard" *ngIf="role === 'Driver'">
+        <mat-icon>local_shipping</mat-icon>
+        Driver Dashboard
+      </a>
+
+      <a mat-list-item routerLink="/admin-shipments" *ngIf="role === 'Admin'">
+  <mat-icon>inventory_2</mat-icon>
+  Shipments
+</a>
+
+      <a mat-list-item routerLink="/track" *ngIf="role === 'Client' || !isLoggedIn()">
+        <mat-icon>search</mat-icon>
+        Track Shipment
+      </a>
+
+      <a mat-list-item (click)="logout()" *ngIf="isLoggedIn()" style="cursor:pointer;">
+        <mat-icon>logout</mat-icon>
+        Logout
+      </a>
+
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -31,18 +31,22 @@ export class LoginComponent {
       password: this.password
     }).subscribe({
       next: (response) => {
-        console.log('Login response:', response);
+  console.log('Login response:', response);
 
-        this.authService.saveToken(response.token);
+  this.authService.saveToken(response.token);
 
-        if (response.role === 'Admin') {
-          this.router.navigate(['/admin-dashboard']);
-        } else if (response.role === 'Driver') {
-          this.router.navigate(['/driver-dashboard']);
-        } else {
-          this.router.navigate(['/track']);
-        }
-      },
+  // Save user information
+  localStorage.setItem('role', response.role);
+  localStorage.setItem('email', response.email);
+
+  if (response.role === 'Admin') {
+    this.router.navigate(['/admin-dashboard']);
+  } else if (response.role === 'Driver') {
+    this.router.navigate(['/driver-dashboard']);
+  } else {
+    this.router.navigate(['/track']);
+  }
+},
       error: (error: HttpErrorResponse) => {
         console.log('Login error:', error);
         this.errorMessage = 'Invalid email or password';

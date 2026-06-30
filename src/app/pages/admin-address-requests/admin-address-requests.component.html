@@ -1,0 +1,48 @@
+<h2>Address Change Requests</h2>
+
+<p style="color: red;" *ngIf="errorMessage">
+  {{ errorMessage }}
+</p>
+
+<p style="color: green;" *ngIf="successMessage">
+  {{ successMessage }}
+</p>
+
+<table border="1" cellpadding="8" *ngIf="requests.length > 0">
+  <thead>
+    <tr>
+      <th>Shipment ID</th>
+      <th>Current Address</th>
+      <th>Requested Address</th>
+      <th>Reason</th>
+      <th>Requested At</th>
+      <th>Review Notes</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let request of requests">
+      <td>{{ request.shipmentId }}</td>
+      <td>{{ request.currentDeliveryAddress }}</td>
+      <td>{{ request.requestedDeliveryAddress }}</td>
+      <td>{{ request.reason }}</td>
+      <td>{{ request.requestedAt }}</td>
+      <td>
+        <input
+          type="text"
+          placeholder="Review notes"
+          [(ngModel)]="reviewNotes[request.id]"
+        >
+      </td>
+      <td>
+        <button (click)="approve(request.id)">Approve</button>
+        <button (click)="reject(request.id)">Reject</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="requests.length === 0 && !errorMessage">
+  No pending address change requests.
+</p>
